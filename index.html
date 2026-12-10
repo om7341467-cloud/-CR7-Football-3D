@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#071b13"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>CR7 Football 3D - Omar Mohamed</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071b13;color:#fff;font-family:system-ui,Arial;touch-action:none}#game{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:12px;padding:8px 15px;border:1px solid #ffffff44;border-radius:14px;background:#06140edb;white-space:nowrap;font-weight:900}#clock{color:#ffe28a}#hint{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:3;background:#06140eb8;border-radius:20px;padding:5px 12px;font-size:11px;white-space:nowrap}#controls{position:absolute;z-index:3;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;pointer-events:none}#stick{width:116px;height:116px;border:2px solid #ffffff88;border-radius:50%;background:#ffffff24;position:relative;pointer-events:auto;touch-action:none}#knob{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#ffffffc9;border:2px solid white;box-shadow:0 3px 12px #0008}.actions{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end;max-width:330px}.act{width:72px;height:72px;border-radius:50%;border:2px solid #ffffffbb;color:#fff;font-weight:900;background:#174d35ed;box-shadow:0 5px 12px #0008;touch-action:none}.act:active{transform:scale(.94);background:#28784e}.skill{width:62px;height:62px;background:#72501beF;border-color:#ffe28a;font-size:11px}.celebrate{background:#8b3e83;border-color:#ffd0f4;font-size:12px}.skill:disabled{opacity:.45}#start{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px;background:linear-gradient(#04130cdd,#071b13ee)}#start h1{font-size:30px;margin:0 0 8px}#start p{color:#d8eadc;line-height:1.6;margin:4px 0 14px}#start label{font-size:13px;margin:5px 0 3px}#start select{width:min(280px,86vw);padding:11px;border-radius:10px;border:1px solid #ffffff55;background:#173d2b;color:white;font-size:15px}#play{margin-top:16px;border:0;border-radius:13px;padding:13px 38px;background:#a9f0b9;color:#082015;font-size:18px;font-weight:900}#toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);z-index:4;font-size:28px;font-weight:1000;text-shadow:0 3px 9px #000;pointer-events:none}
+#teamOpen{position:absolute;z-index:4;top:12px;right:112px;border:1px solid #9ce8ff;border-radius:12px;padding:9px 13px;background:#164b62ee;color:#fff;font-weight:900}
+#teamModal{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;padding:14px;background:#020a08dd}
+#teamPanel{width:min(460px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(150deg,#173e2b,#081b13);border:2px solid #9ce8ff;border-radius:20px;padding:17px;text-align:center;box-shadow:0 15px 45px #000b}
+#teamPanel h2{margin:0 0 10px;color:#9ce8ff}.teamFields{display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:right}.teamFields label{font-size:12px;color:#d9eadf}.teamFields select{width:100%;padding:10px;border-radius:9px;border:1px solid #ffffff55;background:#173d2b;color:white;margin-top:4px}.lineup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:13px 0;text-align:right}.playerRow{background:#ffffff12;border:1px solid #ffffff22;border-radius:9px;padding:8px;font-size:12px}.playerRow b{color:#ffe28a}.teamBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.teamBtns button{border:0;border-radius:10px;padding:11px 16px;font-weight:900;background:#9ce8ff;color:#082015}.teamBtns .secondary{background:#315b43;color:white}
+#marketOpen{position:absolute;z-index:4;top:12px;right:205px;border:1px solid #a9f0b9;border-radius:12px;padding:9px 13px;background:#18512eee;color:#fff;font-weight:900}
+#marketModal{position:absolute;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:14px;background:#020a08dd}
+#marketPanel{width:min(480px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(150deg,#173e2b,#081b13);border:2px solid #a9f0b9;border-radius:20px;padding:16px;text-align:center;box-shadow:0 15px 45px #000b}
+#marketPanel h2{margin:0 0 8px;color:#a9f0b9}#marketCoins{color:#ffe28a;font-weight:900;margin:8px}
+.marketList{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0;text-align:right}.marketPlayer{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ffffff12;border:1px solid #ffffff22;border-radius:10px;padding:9px;font-size:12px}.marketPlayer button{border:0;border-radius:8px;padding:8px 10px;background:#a9f0b9;color:#082015;font-weight:900;white-space:nowrap}.marketPlayer button.sell{background:#e8b0a0}.marketSection{color:#ffe28a;margin:14px 0 6px;font-weight:900}
+#packOpen{position:absolute;z-index:4;top:12px;right:12px;border:1px solid #ffe28a;border-radius:12px;padding:9px 13px;background:#72501bee;color:#fff;font-weight:900}
+#packs{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:16px;background:#020a08dd}
+#packPanel{width:min(420px,94vw);max-height:90vh;overflow:auto;background:linear-gradient(150deg,#173e2b,#081b13);border:2px solid #e8c96c;border-radius:20px;padding:18px;text-align:center;box-shadow:0 15px 45px #000b}
+#packPanel h2{margin:0 0 8px;color:#ffe28a}#coinCount{font-weight:900;color:#ffe28a;margin:8px}
+#packCard{margin:14px auto;padding:20px 10px;width:190px;min-height:190px;border-radius:16px;border:2px solid #ffe28a;background:linear-gradient(145deg,#b98a32,#553c16);display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 0 24px #e8c96c66}
+#packCard .ovr{font-size:38px;font-weight:1000}#packCard .playerName{font-size:21px;font-weight:900}#packCard .rarity{font-size:13px;color:#fff1b7}
+.packBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.packBtns button{border:0;border-radius:10px;padding:11px 16px;font-weight:900;background:#ffe28a;color:#172314}.packBtns .secondary{background:#315b43;color:white}#collection{font-size:13px;color:#d7e9db;line-height:1.8;margin-top:12px}@media(max-width:520px){#teamOpen{right:92px;top:58px}#marketOpen{right:12px;top:58px}#packOpen{right:12px;top:12px}}@media(orientation:landscape){#stick{width:98px;height:98px}#knob{left:25px;top:25px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"><span id="homeName" style="color:#9ce8ff">برشلونة</span><span id="score">0 - 0</span><span id="awayName" style="color:#ffb0a8">ريال مدريد</span><span id="clock">90</span></div>
+<div id="hint">أنت تتحكم في CR7 رقم 7 • حرّك العصا • مرّر أو سدّد</div><div id="toast"></div><button id="teamOpen">👥 فريقي</button><button id="marketOpen">🔄 السوق</button><button id="packOpen">🎁 البكجات</button>
+<div id="teamModal"><div id="teamPanel"><h2>👥 فريقي والمدرب</h2><div class="teamFields"><div><label>المدرب</label><select id="manager"><option value="ronaldo">مدرب هجومي</option><option value="defense">مدرب دفاعي</option><option value="balanced">مدرب متوازن</option><option value="youth">مدرب تطوير المواهب</option></select></div><div><label>الخطة</label><select id="formation"><option value="442">4-4-2</option><option value="433">4-3-3</option><option value="4231">4-2-3-1</option><option value="352">3-5-2</option></select></div></div><div id="managerInfo" style="font-size:12px;color:#d9eadf;margin:10px 0">أسلوب هجومي يركز على الضغط والتسجيل.</div><h3 style="margin:8px 0;color:#ffe28a">تشكيلة الفريق</h3><div class="lineup" id="lineup"></div><div class="teamBtns"><button id="saveTeam">حفظ التشكيلة</button><button class="secondary" id="closeTeam">رجوع</button></div></div></div>
+<div id="marketModal"><div id="marketPanel"><h2>🔄 سوق الانتقالات</h2><div>اشترِ لاعبين أو بِع لاعبين من مجموعتك مقابل عملات داخل اللعبة.</div><div id="marketCoins">🪙 500 عملة</div><div class="marketSection">اللاعبون المتاحون</div><div id="marketAvailable" class="marketList"></div><div class="marketSection">لاعبوك — يمكنك بيعهم</div><div id="marketOwned" class="marketList"></div><div class="teamBtns"><button class="secondary" id="closeMarket">رجوع</button></div></div></div>
+<div id="packs"><div id="packPanel"><h2>🎁 متجر البكجات</h2><div>افتح بكج واكتشف لاعبك الجديد!</div><div id="coinCount">🪙 500</div><div id="packCard"><div style="font-size:42px">🎁</div><div class="playerName">بكج اللاعبين</div><div class="rarity">قد تحصل على لاعب نادر!</div></div><div class="packBtns"><button id="openOne">افتح بكج — 100 🪙</button><button class="secondary" id="closePacks">رجوع</button></div><div id="collection">لاعبوك الجدد سيظهرون هنا.</div></div></div>
+<div id="controls"><div id="stick"><div id="knob"></div></div><div class="actions"><button class="act" id="pass">تمرير</button><button class="act" id="shoot">تسديد</button><button class="act celebrate" id="celebrate">احتفال 🎉</button><button class="act skill" id="step">Step<br>Over</button><button class="act skill" id="elastico">Elastico</button><button class="act skill" id="rainbow">Rainbow<br>Flick</button><button class="act skill" id="power">Power<br>Shot</button></div></div>
+<div id="start"><h1>⚽ CR7 Football 3D</h1><p>كريستيانو رونالدو هو نجم فريقك واللاعب الذي تتحكم فيه!<br>لعبة كرة قدم ثلاثية الأبعاد بمنظور تلفزيوني.</p><label>فريقك</label><select id="homeTeam"><option value="barca">برشلونة</option><option value="real">ريال مدريد</option><option value="city">مانشستر سيتي</option><option value="liverpool">ليفربول</option><option value="egypt">مصر</option></select><label>الفريق المنافس</label><select id="awayTeam"><option value="real">ريال مدريد</option><option value="barca">برشلونة</option><option value="city">مانشستر سيتي</option><option value="liverpool">ليفربول</option><option value="egypt">مصر</option></select><div style="margin-top:10px;font-size:13px;color:#cfe7d5">تطوير Omar Mohamed</div><button id="play">ابدأ المباراة</button></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.querySelector('#game');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true, powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b6cb);scene.fog=new THREE.Fog(0x91b6cb,42,90);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,150);camera.position.set(0,19,25);camera.lookAt(0,0,0);
+scene.add(new THREE.HemisphereLight(0xddeeff,0x31502b,2.1));const sun=new THREE.DirectionalLight(0xfff1d6,2.5);sun.position.set(-12,25,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(color,roughness=.8)=>new THREE.MeshStandardMaterial({color,roughness});
+const grass=mat(0x19733b),lineMat=mat(0xffffff),dark=mat(0x182b38),seatMats=[0xd9d4c8,0xc64b45,0xd6b34f,0x4b8dbd,0x4c9c69].map(c=>mat(c));
+function box(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+// pitch and markings
+box(19,.25,30,grass,0,-.16,0);
+for(let i=0;i<10;i++)box(19.02,.012,3,mat(i%2?0x1b783d:0x176f38),0,-.025,-13.5+i*3);
+function line(w,d,x,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,.025,d),lineMat);o.position.set(x,.012,z);scene.add(o)}
+line(18.5,.07,0,-14.5);line(18.5,.07,0,14.5);line(.07,29, -9.25,0);line(.07,29,9.25,0);line(18.5,.07,0,0);
+const circle=new THREE.Mesh(new THREE.TorusGeometry(2.2,.035,8,64),lineMat);circle.rotation.x=Math.PI/2;circle.position.y=.025;scene.add(circle);
+function boxLines(w,d,x,z){const a=new THREE.Mesh(new THREE.BoxGeometry(w,.035,.05),lineMat);a.position.set(x,.03,z);scene.add(a);const b=a.clone();b.position.z+=d;scene.add(b);const c=new THREE.Mesh(new THREE.BoxGeometry(.05,.035,d),lineMat);c.position.set(x-w/2,.03,z+d/2);scene.add(c);const e=c.clone();e.position.x=x+w/2;scene.add(e)}
+boxLines(8,4,0,-14.45);boxLines(8,4,0,10.45);
+// Goals
+function goal(z){const post=mat(0xf5f5f5);for(const x of [-3,3])box(.13,2.1,.13,post,x,1.05,z);box(6,.13,.13,post,0,2.1,z);const net=new THREE.Mesh(new THREE.BoxGeometry(6,2,1.4),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.22}));net.position.set(0,1,z+(z<0?-.65:.65));scene.add(net)}goal(-15);goal(15);
+// Stadium stands and tiny crowd blocks
+for(const side of [-1,1]){box(4,3.8,34,dark,side*12,1.4,0);for(let row=0;row<5;row++){for(let j=0;j<68;j++){const x=side*(10.3+row*.58),z=-16+j*.48;const m=seatMats[(j*7+row*3+(side===1?2:0))%seatMats.length];const fan=new THREE.Mesh(new THREE.BoxGeometry(.22,.35,.22),m);fan.position.set(x,3.1+row*.16,z);scene.add(fan)}}}
+for(const end of [-1,1]){box(21,3.5,3,dark,0,1.3,end*17);for(let row=0;row<3;row++)for(let j=0;j<55;j++){const fan=new THREE.Mesh(new THREE.BoxGeometry(.22,.35,.22),seatMats[(j+row*2)%5]);fan.position.set(-9.5+j*.35,3+row*.18,end*(15.7+row*.5));scene.add(fan)}}
+// team colors
+const clubs={barca:{name:'برشلونة',a:0x17479e,b:0xb72d45},real:{name:'ريال مدريد',a:0xf4f4f4,b:0x6bb4e8},city:{name:'مانشستر سيتي',a:0x65c9e8,b:0xffffff},liverpool:{name:'ليفربول',a:0xc52c36,b:0xf0d34f},egypt:{name:'مصر',a:0xc52c36,b:0xffffff}};
+let players=[],ball,score=[0,0],time=90,playing=false,joy={x:0,y:0},last=0,toastTimer=0,celebrationTime=0,celebrationStart=0,homeClub=clubs.barca,awayClub=clubs.real;
+function makePlayer(team,i,x,z){const c=team===0?homeClub:awayClub;const g=new THREE.Group();const shirt=mat(c.a),shorts=mat(c.b),skin=mat(0xd6a27d),boots=mat(0x15191c);const body=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.9,10),shirt);body.position.y=1.05;body.castShadow=true;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),skin);head.position.y=1.68;g.add(head);
+// The controlled star is identified as CR7 with a distinct hairstyle and floating name tag.
+if(team===0 && i===0){
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.225,12,8,0,Math.PI*2,0,Math.PI*.48),mat(0x171513));hair.position.set(0,1.79,-.015);g.add(hair);
+ const tagCanvas=document.createElement('canvas');tagCanvas.width=256;tagCanvas.height=80;const tctx=tagCanvas.getContext('2d');tctx.fillStyle='rgba(4,18,12,.82)';tctx.beginPath();tctx.roundRect(8,8,240,64,18);tctx.fill();tctx.fillStyle='#ffe28a';tctx.font='bold 42px Arial';tctx.textAlign='center';tctx.textBaseline='middle';tctx.fillText('CR7  •  7',128,41);
+ const tagTex=new THREE.CanvasTexture(tagCanvas);const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex,transparent:true,depthTest:false}));tag.scale.set(2.2,.68,1);tag.position.set(0,2.55,0);g.add(tag);
+}
+const arms=[];for(const s of [-1,1]){const arm=new THREE.Mesh(new THREE.BoxGeometry(.16,.62,.18),shirt);arm.position.set(s*.43,1.12,0);g.add(arm);arms.push(arm)}for(const s of [-1,1]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.19,.62,.22),shorts);leg.position.set(s*.16,.42,0);g.add(leg);const foot=new THREE.Mesh(new THREE.BoxGeometry(.2,.13,.34),boots);foot.position.set(s*.16,.12,-.08);g.add(foot)}g.position.set(x,0,z);scene.add(g);return {g,team,i,x,z,homeX:x,homeZ:z,arms}}
+function makeTeams(){players.forEach(p=>scene.remove(p.g));players=[];const formation=[[-5,-8],[0,-9],[5,-8],[-5,-3],[0,-4],[5,-3],[-3,2],[3,2],[0,6]];formation.forEach((p,i)=>players.push(makePlayer(0,i,p[0],-p[1])));formation.forEach((p,i)=>players.push(makePlayer(1,i,p[0],p[1])))}
+function makeBall(){if(ball)scene.remove(ball.mesh);const mesh=new THREE.Mesh(new THREE.SphereGeometry(.28,18,14),mat(0xf6f6f2,.35));mesh.castShadow=true;mesh.position.set(0,.3,0);scene.add(mesh);ball={mesh,x:0,z:0,vx:0,vz:0}}
+function resetPositions(){makeTeams();makeBall()}
+function msg(t){document.querySelector('#toast').textContent=t;toastTimer=1.8}
+// In-game pack system: virtual coins only, no real-money purchases.
+const packPlayers=[
+ {name:'CR7',ovr:94,rarity:'أسطوري 🔥',weight:2},
+ {name:'مهاجم سريع',ovr:88,rarity:'ذهبي ⭐',weight:8},
+ {name:'صانع ألعاب',ovr:85,rarity:'ذهبي ⭐',weight:12},
+ {name:'مدافع صلب',ovr:82,rarity:'فضي ✨',weight:24},
+ {name:'جناح موهوب',ovr:79,rarity:'فضي ✨',weight:24},
+ {name:'لاعب واعد',ovr:75,rarity:'عادي ⚽',weight:30}
+];
+let coins=500;try{coins=Number(localStorage.getItem('cr7_game_coins'))||500}catch(e){}
+let collection=[];try{collection=JSON.parse(localStorage.getItem('cr7_pack_collection')||'[]')}catch(e){collection=[]}
+const coinLabel=document.querySelector('#coinCount'),card=document.querySelector('#packCard'),collectionLabel=document.querySelector('#collection');
+function updatePackUI(){coinLabel.textContent='🪙 '+coins+' عملة';collectionLabel.textContent=collection.length?('فريقك الجديد: '+collection.map(p=>p.name+' ('+p.ovr+')').join(' • ')):'لاعبوك الجدد سيظهرون هنا.'}
+document.querySelector('#packOpen').addEventListener('click',()=>{document.querySelector('#packs').style.display='flex';updatePackUI()});
+document.querySelector('#closePacks').addEventListener('click',()=>document.querySelector('#packs').style.display='none');
+document.querySelector('#openOne').addEventListener('click',()=>{
+ if(coins<100){card.innerHTML='<div class="playerName">عملاتك مش كفاية 🪙</div><div class="rarity">العب مباريات واجمع المزيد!</div>';return}
+ coins-=100;try{localStorage.setItem('cr7_game_coins',String(coins))}catch(e){}
+ const total=packPlayers.reduce((n,p)=>n+p.weight,0);let roll=Math.random()*total,chosen=packPlayers[packPlayers.length-1];for(const p of packPlayers){roll-=p.weight;if(roll<=0){chosen=p;break}}
+ collection.unshift(chosen);try{localStorage.setItem('cr7_pack_collection',JSON.stringify(collection))}catch(e){}card.innerHTML='<div style="font-size:25px">✨ لاعب جديد ✨</div><div class="ovr">'+chosen.ovr+'</div><div class="playerName">'+chosen.name+'</div><div class="rarity">'+chosen.rarity+'</div>';updatePackUI();
+});
+function celebrate(auto=false){if(!playing)return;celebrationTime=2.2;celebrationStart=performance.now()/1000;msg(auto?'SIUUU! 🎉 CR7 يحتفل بالهدف!':'SIUUU! 🎉 احتفال رونالدو!')}
+function animateCelebration(now){if(celebrationTime<=0)return;const p=players[0];if(!p)return;const t=now/1000-celebrationStart;const fade=Math.min(1,celebrationTime/.35);p.g.position.y=Math.max(0,Math.sin(t*9)*.75)*fade;p.g.rotation.y+=.13;p.arms.forEach((a,i)=>{a.rotation.z=(i===0?-1:1)*(1.35+Math.sin(t*12)*.18)*fade});celebrationTime=Math.max(0,celebrationTime-.016);if(celebrationTime===0){p.g.position.y=0;p.arms.forEach(a=>a.rotation.z=0)}}
+// Team and manager menu. Settings are saved locally on this device.
+const lineupNames=['CR7','حارس المرمى','قلب دفاع','قلب دفاع','ظهير أيمن','ظهير أيسر','لاعب وسط','لاعب وسط','جناح أيمن','جناح أيسر','مهاجم'];
+const managerData={ronaldo:'أسلوب هجومي: تركيز أكبر على التقدم وصناعة الفرص.',defense:'أسلوب دفاعي: تنظيم الخط الخلفي وتقليل المساحات.',balanced:'أسلوب متوازن: توازن بين الدفاع والهجوم.',youth:'تطوير المواهب: يمنح اللاعبين الشباب أولوية في التشكيلة.'};
+const teamModal=document.querySelector('#teamModal'),managerSelect=document.querySelector('#manager'),formationSelect=document.querySelector('#formation');
+try{managerSelect.value=localStorage.getItem('cr7_manager')||'ronaldo';formationSelect.value=localStorage.getItem('cr7_formation')||'433'}catch(e){}
+function renderLineup(){const formation=formationSelect.value;const labels={442:['حارس','ظهير','قلب دفاع','قلب دفاع','ظهير','وسط','وسط','وسط','وسط','مهاجم','CR7'],433:['حارس','ظهير','قلب دفاع','قلب دفاع','ظهير','وسط','وسط','وسط','جناح','مهاجم','CR7'],4231:['حارس','ظهير','قلب دفاع','قلب دفاع','ظهير','وسط دفاعي','وسط دفاعي','جناح','صانع ألعاب','جناح','CR7'],352:['حارس','قلب دفاع','قلب دفاع','قلب دفاع','جناح','وسط','وسط','وسط','جناح','مهاجم','CR7']};document.querySelector('#lineup').innerHTML=(labels[formation]||labels['433']).map((n,i)=>`<div class="playerRow"><b>${i+1}.</b> ${n==='CR7'?'⭐ CR7':n+' '+(i+1)}</div>`).join('');document.querySelector('#managerInfo').textContent=managerData[managerSelect.value]}
+document.querySelector('#teamOpen').addEventListener('click',()=>{renderLineup();teamModal.style.display='flex'});
+document.querySelector('#closeTeam').addEventListener('click',()=>teamModal.style.display='none');
+managerSelect.addEventListener('change',renderLineup);formationSelect.addEventListener('change',renderLineup);
+document.querySelector('#saveTeam').addEventListener('click',()=>{try{localStorage.setItem('cr7_manager',managerSelect.value);localStorage.setItem('cr7_formation',formationSelect.value)}catch(e){}renderLineup();teamModal.style.display='none';msg('تم حفظ الفريق والخطة! ✅')});
+// Transfer market uses only virtual in-game coins.
+const marketCatalog=[
+ {id:'striker90',name:'مهاجم هدّاف',pos:'ST',ovr:90,price:320},
+ {id:'winger88',name:'جناح سريع',pos:'LW',ovr:88,price:280},
+ {id:'mid86',name:'صانع ألعاب',pos:'CAM',ovr:86,price:240},
+ {id:'defender87',name:'مدافع قوي',pos:'CB',ovr:87,price:260},
+ {id:'keeper85',name:'حارس مرمى',pos:'GK',ovr:85,price:220},
+ {id:'young80',name:'موهبة شابة',pos:'CM',ovr:80,price:150}
+];
+let ownedMarket=[];
+try{ownedMarket=JSON.parse(localStorage.getItem('cr7_market_roster')||'[]')}catch(e){ownedMarket=[]}
+const marketModal=document.querySelector('#marketModal');
+function saveMarket(){try{localStorage.setItem('cr7_market_roster',JSON.stringify(ownedMarket));localStorage.setItem('cr7_game_coins',String(coins))}catch(e){}}
+function renderMarket(){
+ document.querySelector('#marketCoins').textContent='🪙 '+coins+' عملة';
+ document.querySelector('#marketAvailable').innerHTML=marketCatalog.map(p=>{const got=ownedMarket.some(x=>x.id===p.id);return `<div class="marketPlayer"><span><b>${p.name}</b><br>${p.pos} • تقييم ${p.ovr} • ${p.price} 🪙</span><button data-buy="${p.id}" ${got?'disabled':''}>${got?'تم الشراء':'شراء'}</button></div>`}).join('');
+ document.querySelector('#marketOwned').innerHTML=ownedMarket.length?ownedMarket.map((p,i)=>`<div class="marketPlayer"><span><b>${p.name}</b><br>${p.pos} • تقييم ${p.ovr}</span><button class="sell" data-sell="${i}">بيع +${Math.floor(p.price*.7)} 🪙</button></div>`).join(''):'<div class="playerRow">لا يوجد لاعبون من السوق حتى الآن.</div>';
+}
+document.querySelector('#marketOpen').addEventListener('click',()=>{renderMarket();marketModal.style.display='flex'});
+document.querySelector('#closeMarket').addEventListener('click',()=>marketModal.style.display='none');
+document.querySelector('#marketAvailable').addEventListener('click',e=>{const id=e.target?.dataset?.buy;if(!id)return;const p=marketCatalog.find(x=>x.id===id);if(!p||ownedMarket.some(x=>x.id===id))return;if(coins<p.price){msg('عملاتك لا تكفي لشراء هذا اللاعب');return}coins-=p.price;ownedMarket.push({...p});saveMarket();renderMarket();updatePackUI();msg('تم شراء '+p.name+' بنجاح! ✅')});
+document.querySelector('#marketOwned').addEventListener('click',e=>{const raw=e.target?.dataset?.sell;if(raw===undefined)return;const i=Number(raw),p=ownedMarket[i];if(!p)return;const value=Math.floor(p.price*.7);ownedMarket.splice(i,1);coins+=value;saveMarket();renderMarket();updatePackUI();msg('تم بيع '+p.name+' مقابل '+value+' عملة')});
+
+function start(){homeClub=clubs[document.querySelector('#homeTeam').value];awayClub=clubs[document.querySelector('#awayTeam').value];document.querySelector('#homeName').textContent=homeClub.name;document.querySelector('#awayName').textContent=awayClub.name;score=[0,0];time=90;resetPositions();playing=true;document.querySelector('#start').style.display='none';msg('بداية المباراة!');last=performance.now()}
+document.querySelector('#play').addEventListener('click',start);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function move(dt){const user=players[0];user.x=clamp(user.x+joy.x*7*dt,-8.4,8.4);user.z=clamp(user.z+joy.y*7*dt,-13.5,13.5);user.g.position.set(user.x,0,user.z);if(Math.hypot(joy.x,joy.y)>.1)user.g.rotation.y=Math.atan2(joy.x,-joy.y);
+ const opp=players.filter(p=>p.team===1).sort((a,b)=>Math.hypot(a.x-ball.x,a.z-ball.z)-Math.hypot(b.x-ball.x,b.z-ball.z))[0];for(const p of players.slice(1)){let tx=p.homeX,tz=p.homeZ;if(p===opp){tx=ball.x;tz=ball.z}let dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz);if(d>.12){const speed=p.team===1?3.5:2.2;p.x+=dx/d*Math.min(d,speed*dt);p.z+=dz/d*Math.min(d,speed*dt);p.g.position.set(p.x,0,p.z);p.g.rotation.y=Math.atan2(dx,-dz)}}
+ // player-ball interaction and ball physics
+ const near=players.slice(0,9).sort((a,b)=>Math.hypot(a.x-ball.x,a.z-ball.z)-Math.hypot(b.x-ball.x,b.z-ball.z))[0];if(Math.hypot(user.x-ball.x,user.z-ball.z)<.75){ball.vx+=(user.x-ball.x)*dt*7;ball.vz+=(user.z-ball.z)*dt*7}
+ ball.x+=ball.vx*dt;ball.z+=ball.vz*dt;ball.vx*=Math.pow(.985,dt*60);ball.vz*=Math.pow(.985,dt*60);if(Math.abs(ball.x)>8.9){ball.x=clamp(ball.x,-8.9,8.9);ball.vx*=-.7}if(Math.abs(ball.z)>14.2){if(Math.abs(ball.x)<3){score[ball.z<0?0:1]++;document.querySelector('#score').textContent=score[0]+' - '+score[1];msg('جوووول! ⚽');resetPositions();celebrate(true)}else{ball.z=Math.sign(ball.z)*14.2;ball.vz*=-.7}}ball.mesh.position.set(ball.x,.3+Math.abs(Math.sin(performance.now()*.008))*Math.min(.18,Math.hypot(ball.vx,ball.vz)*.015),ball.z);ball.mesh.rotation.x+=ball.vz*dt;ball.mesh.rotation.z-=ball.vx*dt;
+ camera.position.x+=(ball.x*.22-camera.position.x)*dt*1.5;camera.position.z+=(23-camera.position.z)*dt*1.5;camera.lookAt(ball.x*.12,0,0);
+}
+function kick(shoot,extraPower=0){if(!playing)return;const p=players[0],d=Math.hypot(p.x-ball.x,p.z-ball.z);if(d>1.5){msg('اقترب من الكرة أولاً');return}let dx=joy.x,dz=joy.y;if(Math.hypot(dx,dz)<.2){dx=0;dz=-1}if(!shoot){const mate=players.slice(1,9).sort((a,b)=>Math.hypot(a.x-ball.x,a.z-ball.z)-Math.hypot(b.x-ball.x,b.z-ball.z))[0];dx=mate.x-ball.x;dz=mate.z-ball.z;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l}const power=extraPower || (shoot?13:8);ball.vx=dx*power;ball.vz=dz*power;msg(shoot?'تسديدة!':'تمريرة!')}
+function skill(name){if(!playing)return;const p=players[0],d=Math.hypot(p.x-ball.x,p.z-ball.z);if(d>1.65){msg('قرّب من الكرة لتنفيذ المهارة');return}let dx=joy.x,dz=joy.y;if(Math.hypot(dx,dz)<.2){dx=0;dz=-1}const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;
+ if(name==='step'){p.x=clamp(p.x+dx*.9,-8.4,8.4);p.z=clamp(p.z+dz*.9,-13.5,13.5);ball.vx=dx*5;ball.vz=dz*5;msg('Step Over! 🔥')}
+ if(name==='elastico'){ball.vx=dx*7-dz*4;ball.vz=dz*7+dx*4;msg('Elastico! ✨')}
+ if(name==='rainbow'){ball.vx=dx*10;ball.vz=dz*10;msg('Rainbow Flick! 🌈')}
+ if(name==='power'){kick(true,19);msg('Power Shot! 💥')}
+ }
+ for(const [id,name] of [['step','step'],['elastico','elastico'],['rainbow','rainbow'],['power','power']])document.querySelector('#'+id).addEventListener('pointerdown',e=>{e.preventDefault();skill(name)});
+ document.querySelector('#celebrate').addEventListener('pointerdown',e=>{e.preventDefault();celebrate(false)});
+ document.querySelector('#shoot').addEventListener('pointerdown',e=>{e.preventDefault();kick(true)});document.querySelector('#pass').addEventListener('pointerdown',e=>{e.preventDefault();kick(false)});
+const stick=document.querySelector('#stick'),knob=document.querySelector('#knob');let pointer=null;function setJoy(e){const r=stick.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),l=Math.hypot(dx,dy),max=r.width*.34;if(l>max){dx=dx/l*max;dy=dy/l*max}joy.x=dx/max;joy.y=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`}stick.addEventListener('pointerdown',e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);setJoy(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===pointer)setJoy(e)});function end(e){if(e.pointerId===pointer){pointer=null;joy={x:0,y:0};knob.style.transform='translate(0,0)'}}stick.addEventListener('pointerup',end);stick.addEventListener('pointercancel',end);
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);
+function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.04)||0;last=now;if(playing){move(dt);animateCelebration(now);time-=dt;if(time<=0){time=0;playing=false;msg('انتهت المباراة!');document.querySelector('#start h1').textContent='انتهت المباراة';document.querySelector('#start p').textContent=`النتيجة النهائية ${score[0]} - ${score[1]}`;document.querySelector('#play').textContent='مباراة جديدة';document.querySelector('#start').style.display='flex'}document.querySelector('#clock').textContent=Math.ceil(time);if(toastTimer>0&&(toastTimer-=dt)<=0)document.querySelector('#toast').textContent=''}renderer.render(scene,camera)}
+resetPositions();requestAnimationFrame(loop);
+</script></body></html>
